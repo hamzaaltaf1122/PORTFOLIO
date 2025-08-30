@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hamza Ataf — Portfolio</title>
+  <meta name="description" content="Portfolio website of Hamza Ataf — first-year MBBS student with diverse certifications in medicine, tech, and leadership." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;           /* midnight */
+      --panel: #0f1730;        /* deep indigo */
+      --text: #e8ecf1;         /* near-white */
+      --muted:#a7b1c3;         /* slate */
+      --brand1:#6f9cff;        /* cornflower */
+      --brand2:#36e0b8;        /* mint */
+      --accent:#ffd166;        /* warm */
+      --ring: rgba(111,156,255,0.4);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35), 0 3px 8px rgba(0,0,0,.25);
+    }
+
+    /* Reset & base */
+    *,*::before,*::after{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background: radial-gradient(1200px 800px at 85% -10%, rgba(111,156,255,.12), transparent 60%),
+                  radial-gradient(1000px 700px at -10% 30%, rgba(54,224,184,.10), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{ color:inherit; text-decoration:none }
+    img{ max-width:100%; display:block }
+
+    /* Layout */
+    .container{ width:min(1120px, 92vw); margin-inline:auto }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(120%) blur(10px);
+      background:linear-gradient(to bottom, rgba(11,16,32,.85), rgba(11,16,32,.6));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 0 }
+    .logo{ display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px }
+    .logo-mark{
+      width:40px; height:40px; border-radius:12px; background:
+        radial-gradient(120% 120% at 10% 10%, var(--brand2), transparent 60%),
+        radial-gradient(120% 120% at 90% 90%, var(--brand1), transparent 60%),
+        linear-gradient(145deg, #15224a, #0b1434);
+      display:grid; place-items:center; color:#0b1020; font-weight:900; box-shadow: var(--shadow);
+    }
+    .logo-mark span{ filter:drop-shadow(0 2px 6px rgba(0,0,0,.35)) }
+    nav ul{ list-style:none; display:flex; gap:28px; padding:0; margin:0 }
+    nav a{ color:var(--muted); font-weight:600; font-size:.98rem; opacity:.9 }
+    nav a:hover, nav a.active{ color:var(--text) }
+
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.12); color:var(--text); font-weight:600; box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px) }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand1), var(--brand2)); color:#0b1020; border:none;
+    }
+
+    /* Hero */
+    .hero{ padding: clamp(64px, 8vw, 120px) 0 56px; position:relative }
+    .hero-grid{ display:grid; grid-template-columns: 1.1fr .9fr; gap:48px; align-items:center }
+
+    .tag{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; font-weight:700; font-size:.82rem;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.1); color:var(--muted); }
+
+    .title{ font-size: clamp(2rem, 3.8vw, 3.2rem); line-height:1.2; margin:14px 0 12px; font-weight:800 }
+    .title .grad{ background: linear-gradient(135deg, var(--brand2), var(--brand1)); -webkit-background-clip:text; background-clip:text; color:transparent }
+    .subtitle{ color:var(--muted); font-size:1.08rem; max-width:55ch }
+
+    .actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:22px }
+
+    /* Portrait card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      position:relative; overflow:hidden;
+    }
+    .portrait{ aspect-ratio: 1 / 1; display:grid; place-items:center; padding:26px }
+    .portrait .circle{
+      width:min(320px, 80%); aspect-ratio:1/1; border-radius:50%;
+      background: radial-gradient(100% 100% at 30% 30%, rgba(111,156,255,.35), rgba(54,224,184,.15)),
+                  linear-gradient(145deg, #0d173b, #0b122f);
+      border:2px solid rgba(255,255,255,.08);
+      display:grid; place-items:center; position:relative;
+      box-shadow: inset 0 0 40px rgba(111,156,255,.25), 0 12px 40px rgba(0,0,0,.45);
+      animation: float 6s ease-in-out infinite;
+    }
+    .portrait .initials{ font-size: clamp(44px, 8vw, 74px); font-weight:900; letter-spacing:.5px }
+    @keyframes float{ 0%,100%{ transform: translateY(0)} 50%{ transform: translateY(-10px)} }
+
+    /* Section base */
+    section{ padding: 64px 0 }
+    .section-title{ font-size: clamp(1.4rem, 3vw, 2rem); font-weight:800; margin:0 0 18px }
+    .section-sub{ color:var(--muted); margin:0 0 28px; font-weight:500 }
+
+    /* About */
+    .about-grid{ display:grid; grid-template-columns: 1.1fr .9fr; gap:28px }
+    .stat-list{ display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:14px }
+    .stat{
+      padding:14px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    }
+    .stat .k{ font-weight:800 }
+
+    /* Timeline */
+    .timeline{ position:relative; margin:10px 0 0; padding-left:22px }
+    .timeline::before{ content:""; position:absolute; left:6px; top:0; bottom:0; width:2px; background: linear-gradient(180deg, var(--brand2), transparent) }
+    .milestone{ position:relative; margin:0 0 22px; padding:14px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.10); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); }
+    .milestone::before{ content:""; position:absolute; left:-21px; top:18px; width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg, var(--brand1), var(--brand2)); box-shadow:0 0 0 4px rgba(111,156,255,.15) }
+    .milestone h4{ margin:0 0 6px; font-size:1.05rem }
+    .milestone .meta{ color:var(--muted); font-size:.92rem }
+
+    /* Certificates */
+    .filters{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px }
+    .chip{ padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); cursor:pointer; user-select:none; font-weight:600; font-size:.9rem }
+    .chip.active{ background: linear-gradient(135deg, var(--brand1), var(--brand2)); color:#0b1020; border:none }
+    .cert-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:12px }
+    .cert{ padding:14px; border-radius:14px; border:1px solid rgba(255,255,255,.10); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); }
+    .cert small{ color:var(--muted) }
+
+    /* Skills */
+    .skill{ margin:10px 0 18px }
+    .skill .label{ display:flex; justify-content:space-between; font-weight:700 }
+    .bar{ height:10px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; border:1px solid rgba(255,255,255,.06) }
+    .fill{ height:100%; width:0; background: linear-gradient(90deg, var(--brand2), var(--brand1)); box-shadow:inset 0 0 12px rgba(255,255,255,.22); transition: width 1.2s ease .15s }
+
+    /* Contact */
+    .contact-card{ display:grid; gap:12px; padding:18px; border-radius:16px; border:1px solid rgba(255,255,255,.10); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); }
+    .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:18px }
+    .field{ display:grid; gap:6px }
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05); color:var(--text); font: inherit;
+      outline:none; box-shadow: 0 0 0 0 var(--ring); transition: box-shadow .2s ease, border-color .2s ease;
+    }
+    input:focus, textarea:focus{ border-color: var(--brand1); box-shadow: 0 0 0 6px var(--ring) }
+    textarea{ min-height:120px; resize:vertical }
+
+    footer{ padding:36px 0 60px; color:var(--muted); text-align:center; font-size:.95rem }
+
+    /* Reveal on scroll */
+    .reveal{ opacity:0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease }
+    .reveal.in-view{ opacity:1; transform:none }
+
+    /* Smooth scroll */
+    html{ scroll-behavior:smooth }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid, .about-grid, .contact-grid{ grid-template-columns: 1fr }
+      nav ul{ display:none }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce){
+      .fill{ transition:none }
+      .portrait .circle{ animation:none }
+      .reveal{ transition:none }
+    }
+  </style>
+</head>
+<body>
+  <!-- =================== HEADER =================== -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true"><span>HA</span></div>
+        <div>Hamza <span style="opacity:.8">Ataf</span></div>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#contact" aria-label="Jump to contact">Let’s Connect</a>
+    </div>
+  </header>
+
+  <!-- =================== HERO =================== -->
+  <section class="hero container">
+    <div class="hero-grid">
+      <div>
+        <span class="tag reveal">First-year MBBS Student • Lifelong Learner</span>
+        <h1 class="title reveal">Hi, I’m <span class="grad">Hamza Ataf</span> — blending medicine with modern skills and a growth mindset.</h1>
+        <p class="subtitle reveal">I’m currently studying at AJK Medical College, Muzaffarabad. Alongside medicine, I’ve completed certifications across clinical foundations, leadership, languages, technology, and digital entrepreneurship.</p>
+        <div class="actions reveal">
+          <a class="btn primary" href="#certificates">View Certifications</a>
+          <a class="btn" href="#education">Education Timeline</a>
+        </div>
+      </div>
+      <div class="card portrait reveal" aria-label="Profile image">
+  <img src="doctor.jpg" alt="Hamza Ataf" class="profile-img">
+</div>
+
+  </section>
+
+  <!-- =================== ABOUT =================== -->
+  <section id="about" class="container">
+    <h2 class="section-title reveal">About</h2>
+    <p class="section-sub reveal">Born on <strong>06 May 2003</strong>. I completed Matric (Science) and FSc (Pre-Medical), and I’m now a first-year MBBS student. I enjoy tackling new domains—from ECG interpretation to full‑stack web development—because modern healthcare thrives at the intersection of clinical knowledge, communication, and technology.</p>
+
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="stat-list">
+          <div class="stat"><div class="k">Current</div> MBBS — AJK Medical College, Muzaffarabad</div>
+          <div class="stat"><div class="k">Focus</div> Clinical basics, leadership, tech literacy</div>
+          <div class="stat"><div class="k">Strengths</div> Fast learner • Team player • Communication</div>
+          <div class="stat"><div class="k">Location</div> Azad Jammu & Kashmir, Pakistan</div>
+        </div>
+      </div>
+      <div class="card reveal" style="padding:18px;">
+        <h3 style="margin:0 0 8px">Quick Info</h3>
+        <ul style="margin:0; padding-left:18px; color:var(--muted)">
+          <li><strong>Full name:</strong> Hamza Ataf</li>
+          <li><strong>D.O.B:</strong> 06 May 2003</li>
+          <li><strong>Track:</strong> MBBS (Year 1)</li>
+          <li><strong>Matric:</strong> Science • <strong>FSc:</strong> Pre‑Medical</li>
+          <li><strong>Interests:</strong> Cardio basics, ethics, ed‑tech, web dev</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== EDUCATION =================== -->
+  <section id="education" class="container">
+    <h2 class="section-title reveal">Education</h2>
+    <p class="section-sub reveal">A concise timeline of my academic journey so far.</p>
+    <div class="timeline">
+      <div class="milestone reveal">
+        <h4>AJK Medical College, Muzaffarabad — MBBS (Year 1)</h4>
+        <div class="meta">2024 – Present</div>
+      </div>
+      <div class="milestone reveal">
+        <h4>Govt. Model Science College, Muzaffarabad — FSc (Pre‑Medical)</h4>
+        <div class="meta">2019 – 2021</div>
+      </div>
+      <div class="milestone reveal">
+        <h4>Pyramids International School — Matric (Science)</h4>
+        <div class="meta">2006 – 2018</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== CERTIFICATES =================== -->
+  <section id="certificates" class="container">
+    <h2 class="section-title reveal">Certificates</h2>
+    <p class="section-sub reveal">A selection of courses that broaden my clinical and cross‑disciplinary toolkit.</p>
+
+    <div class="filters reveal" role="tablist" aria-label="Certificate filters">
+      <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="chip" data-filter="medical" role="tab">Medical</button>
+      <button class="chip" data-filter="language" role="tab">Language</button>
+      <button class="chip" data-filter="tech" role="tab">Tech</button>
+      <button class="chip" data-filter="business" role="tab">Business</button>
+    </div>
+
+    <div class="cert-grid">
+      <!-- Medical -->
+      <article class="cert reveal" data-tags="medical">
+        <h4>Medical Terminology 101</h4>
+        <small>Foundations of clinical vocabulary for effective communication.</small>
+      </article>
+      <article class="cert reveal" data-tags="medical">
+        <h4>ECG Interpretation</h4>
+        <small>Intro to rhythm analysis, intervals, axis, and common patterns.</small>
+      </article>
+      <article class="cert reveal" data-tags="medical">
+        <h4>Medical Ethics</h4>
+        <small>Core principles: autonomy, beneficence, non‑maleficence, justice.</small>
+      </article>
+      <article class="cert reveal" data-tags="medical">
+        <h4>Blood & Respiratory (Basics)</h4>
+        <small>Hematology & respiratory physiology overview.</small>
+      </article>
+
+      <!-- Language -->
+      <article class="cert reveal" data-tags="language">
+        <h4>TEFL</h4>
+        <small>Teaching English as a Foreign Language.</small>
+      </article>
+      <article class="cert reveal" data-tags="language">
+        <h4>ESL</h4>
+        <small>English as a Second Language methodologies.</small>
+      </article>
+
+      <!-- Tech -->
+      <article class="cert reveal" data-tags="tech">
+        <h4>Full‑Stack Web Development</h4>
+        <small>Front‑end & back‑end fundamentals; building modern web apps.</small>
+      </article>
+
+      <!-- Business -->
+      <article class="cert reveal" data-tags="business">
+        <h4>Freelancing</h4>
+        <small>Client communication, proposals, and delivery.</small>
+      </article>
+      <article class="cert reveal" data-tags="business">
+        <h4>Affiliate Marketing</h4>
+        <small>Performance marketing basics & ethical promotion.</small>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================== SKILLS =================== -->
+  <section id="skills" class="container">
+    <h2 class="section-title reveal">Skills Snapshot</h2>
+    <p class="section-sub reveal">An at‑a‑glance view of where I’m investing effort. (Purely illustrative.)</p>
+
+    <div class="card reveal" style="padding:18px;">
+      <div class="skill">
+        <div class="label"><span>Clinical Foundations</span><span>70%</span></div>
+        <div class="bar"><div class="fill" style="--w:70%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="label"><span>ECG Basics</span><span>60%</span></div>
+        <div class="bar"><div class="fill" style="--w:60%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="label"><span>Web Development</span><span>65%</span></div>
+        <div class="bar"><div class="fill" style="--w:65%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="label"><span>Communication & Teaching (TEFL/ESL)</span><span>75%</span></div>
+        <div class="bar"><div class="fill" style="--w:75%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="label"><span>Leadership & Teams</span><span>70%</span></div>
+        <div class="bar"><div class="fill" style="--w:70%"></div></div>
+      </div>
+      <div class="skill">
+        <div class="label"><span>Freelancing & Affiliate Marketing</span><span>55%</span></div>
+        <div class="bar"><div class="fill" style="--w:55%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== CONTACT =================== -->
+  <section id="contact" class="container">
+    <h2 class="section-title reveal">Contact</h2>
+    <p class="section-sub reveal">Have an opportunity, collaboration, or advice to share? I’d love to hear from you.</p>
+
+    <div class="contact-card reveal">
+      <form onsubmit="event.preventDefault(); alert('Thanks, your message has been captured locally. Replace this with a real endpoint or mailto link.');">
+        <div class="contact-grid">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Hello Hamza…" required></textarea>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button class="btn primary" type="submit">Send Message</button>
+          <a class="btn" href="mailto:your-email@example.com">Email Directly</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="container">
+    © <span id="y"></span> Hamza Ataf • Built with love & curiosity
+  </footer>
+
+  <script>
+    // Update year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Intersection Observer for reveal-on-scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      })
+    }, { threshold: .15 });
+
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+    // Animate skill bars when in view
+    const bars = document.querySelectorAll('.fill');
+    const barObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.style.width = getComputedStyle(e.target).getPropertyValue('--w') || '0%';
+          barObserver.unobserve(e.target);
+        }
+      })
+    }, { threshold: .3 });
+    bars.forEach(b=> barObserver.observe(b));
+
+    // Certificate filtering
+    const chips = document.querySelectorAll('.chip');
+    const certs = document.querySelectorAll('.cert');
+
+    chips.forEach(ch=> ch.addEventListener('click', ()=>{
+      chips.forEach(c=> c.classList.remove('active'));
+      ch.classList.add('active');
+      const key = ch.dataset.filter;
+      certs.forEach(card=>{
+        const tags = (card.dataset.tags || '').split(',');
+        const show = key === 'all' || tags.includes(key);
+        card.style.display = show ? 'block' : 'none';
+      })
+    }))
+
+    // Smoothly highlight active nav link on scroll
+    const sections = ['about','education','certificates','skills','contact'].map(id=> document.getElementById(id));
+    const navLinks = document.querySelectorAll('nav a');
+    const onScroll = () => {
+      const fromTop = window.scrollY + 90;
+      let activeId = '';
+      for (const s of sections){
+        if (s && s.offsetTop <= fromTop) activeId = s.id;
+      }
+      navLinks.forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+      })
+    };
+    window.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+  </script>
+</body>
+</html>
